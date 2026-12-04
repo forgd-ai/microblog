@@ -29,7 +29,7 @@ def section(text, pattern):
 
 def read(path):
     try:
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             return f.read()
     except OSError:
         return ""
@@ -58,7 +58,7 @@ def main():
             parts.append("### From " + name + "spec.md\n\n" + spec)
         if plan:
             parts.append("### From " + name + "plan.md\n\n" + plan)
-    with open(os.path.join(project_dir, "NOTES.md"), "a") as f:
+    with open(os.path.join(project_dir, "NOTES.md"), "a", encoding="utf-8") as f:
         f.write("\n\n".join(parts) + "\n")
     return 0
 
