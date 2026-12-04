@@ -2,7 +2,7 @@
 
 **Context:** Slice 1 of `spec.md`. Hashtags in a post are stored when it's saved, and API clients can list the posts with a tag. Tests come first. The code follows the API conventions in `CLAUDE.md`.
 
-## Decisions (accepted defaults, 2026-11-07)
+## Decisions (accepted defaults)
 - **Old posts:** not tagged in slice 1. A `flask tags backfill` command in `app/cli.py`, safe to run more than once, ships as its own small PR straight after slice 1. Until then, the endpoint only returns posts saved after release.
 - **Two posts creating the same new tag at once:** accept the rare failed request. No retry on `IntegrityError`.
 - **Deleting posts:** nothing deletes posts today, so slice 1 adds no cascade. Whatever change adds deletion must also remove the post's `post_tag` rows.
@@ -40,7 +40,7 @@
 - `python -m unittest tests` passes, with 9 existing and 6 new tests. Then run the `test-runner` agent before committing.
 - Manual check: post `#Python` in the web app, then `curl -H "Authorization: Bearer $T" localhost:5001/api/tags/PYTHON/posts`.
 
-## Size check
+## Scope check
 - Estimated lines changed: `app/models.py` +50, `app/main/routes.py` +1, `app/api/tags.py` (new) +20, `app/api/__init__.py` +1/-1, the generated migration +40, and `tests.py` +75.
 - Total: about 190 lines, of which about 150 are hand-written.
 - Every file is in slice 1's file list.
