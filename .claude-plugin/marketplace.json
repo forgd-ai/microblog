@@ -1,0 +1,16 @@
+{
+  "name": "microblog-team",
+  "owner": {
+    "name": "Microblog team"
+  },
+  "metadata": {
+    "description": "Plugins the microblog team shares with other teams."
+  },
+  "plugins": [
+    {
+      "name": "microblog-guardrails",
+      "source": "./plugins/microblog-guardrails",
+      "description": "A spec-review skill and a hook that runs the tests before every commit Claude makes."
+    }
+  ]
+}

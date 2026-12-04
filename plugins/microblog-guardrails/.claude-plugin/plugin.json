@@ -1,0 +1,6 @@
+{
+  "name": "microblog-guardrails",
+  "version": "1.0.0",
+  "description": "A spec-review skill that reviews the current branch against its spec, and a commit gate that runs the tests before every git commit Claude makes.",
+  "author": { "name": "Microblog team" }
+}
