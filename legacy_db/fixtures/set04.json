@@ -1,0 +1,151 @@
+{
+  "set": "04",
+  "description": "Notices: at most one per user in 24 hours, counting only QUEUED and SENT notices.",
+  "as_of": "2026-11-19T02:15:00",
+  "given": {
+    "user": [
+      {
+        "id": 1,
+        "username": "susan",
+        "email": "susan@example.com",
+        "about_me": "Hello, I'm Susan."
+      },
+      {
+        "id": 2,
+        "username": "john",
+        "email": "john@example.com",
+        "about_me": null
+      },
+      {
+        "id": 3,
+        "username": "mary",
+        "email": "mary@example.com",
+        "about_me": "Runner."
+      },
+      {
+        "id": 4,
+        "username": "david",
+        "email": "david@example.com",
+        "about_me": null
+      }
+    ],
+    "outbound_notification": [
+      {
+        "user_id": 1,
+        "status": "SENT",
+        "queued_at": "2026-11-18T23:15:00"
+      },
+      {
+        "user_id": 2,
+        "status": "QUEUED",
+        "queued_at": "2026-11-18T01:00:00"
+      },
+      {
+        "user_id": 3,
+        "status": "FAILED",
+        "queued_at": "2026-11-19T01:15:00"
+      },
+      {
+        "user_id": 4,
+        "status": "SENT",
+        "queued_at": "2026-11-18T02:15:00"
+      }
+    ],
+    "staging": [
+      {
+        "stage_id": 1,
+        "username": "susan",
+        "email": null,
+        "about_me": "Back from holiday."
+      },
+      {
+        "stage_id": 2,
+        "username": "john",
+        "email": null,
+        "about_me": "New here."
+      },
+      {
+        "stage_id": 3,
+        "username": "mary",
+        "email": "mary.jones@example.com",
+        "about_me": null
+      },
+      {
+        "stage_id": 4,
+        "username": "david",
+        "email": null,
+        "about_me": "Photographer."
+      }
+    ]
+  },
+  "expected": {
+    "result": {
+      "rows_updated": 4,
+      "rows_rejected": 0,
+      "notifications_queued": 2
+    },
+    "user": [
+      {
+        "id": 1,
+        "username": "susan",
+        "email": "susan@example.com",
+        "about_me": "Back from holiday."
+      },
+      {
+        "id": 2,
+        "username": "john",
+        "email": "john@example.com",
+        "about_me": "New here."
+      },
+      {
+        "id": 3,
+        "username": "mary",
+        "email": "mary.jones@example.com",
+        "about_me": "Runner."
+      },
+      {
+        "id": 4,
+        "username": "david",
+        "email": "david@example.com",
+        "about_me": "Photographer."
+      }
+    ],
+    "rejects": [],
+    "history": [
+      {
+        "user_id": 1,
+        "field": "about_me",
+        "old": "Hello, I'm Susan.",
+        "new": "Back from holiday."
+      },
+      {
+        "user_id": 2,
+        "field": "about_me",
+        "old": null,
+        "new": "New here."
+      },
+      {
+        "user_id": 3,
+        "field": "email",
+        "old": "mary@example.com",
+        "new": "mary.jones@example.com"
+      },
+      {
+        "user_id": 4,
+        "field": "about_me",
+        "old": null,
+        "new": "Photographer."
+      }
+    ],
+    "notifications": [
+      {
+        "user_id": 2,
+        "reason": "PROFILE_CHANGED"
+      },
+      {
+        "user_id": 3,
+        "reason": "PROFILE_CHANGED"
+      }
+    ]
+  }
+}
