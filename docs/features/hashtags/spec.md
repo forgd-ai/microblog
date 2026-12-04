@@ -1,6 +1,6 @@
 # Spec: Hashtags
 
-Source: `intent.md` in this folder. Tech lead decisions of 2026-11-07 are recorded under Decisions. Slice 1 is built now, slice 2 later.
+Source: `intent.md` in this folder. The tech lead's decisions are recorded under Decisions. Slice 1 is built now, slice 2 later.
 
 ## Data model
 - A new `Tag` model has two columns: `id`, and `name` (`String(140)`, unique and indexed, stored lower-case without the `#`).
@@ -19,7 +19,7 @@ Source: `intent.md` in this folder. Tech lead decisions of 2026-11-07 are record
 - `page` and `per_page` work as in `app/api/users.py:29-30`. The route returns `Post.to_collection_dict(query, page, per_page, 'api.get_tag_posts', name=<lowercased name>)`, where the query is the tag's posts, newest first.
 - Each item has this shape:
   ```json
-  {"id": 1, "body": "...", "timestamp": "2026-11-07T12:00:00+00:00",
+  {"id": 1, "body": "...", "timestamp": "2026-12-09T12:00:00+00:00",
    "language": "en" | null, "tags": ["python", "flask"],
    "_links": {"author": "/api/users/<user_id>"}}
   ```
@@ -62,7 +62,7 @@ Source: `intent.md` in this folder. Tech lead decisions of 2026-11-07 are record
 12. The migration upgrades and downgrades cleanly on SQLite.
 13. (Slice 2) `#Flask` in a post renders as a link to `/tag/flask`. `<script>` in a post body is still escaped.
 
-## Decisions (tech lead, 2026-11-07)
+## Decisions (tech lead)
 - **Schema change:** approved. Two new tables plus an index on `tag_id`. Existing tables don't change. The downgrade removes the tag data.
 - **Tag length:** up to 139 characters, in a `String(140)` column. No shorter limit, and tags are never cut short.
 - **Which characters count:** ASCII letters, digits and underscores only. `#café` is stored as `caf`, and `#2024` and `abc#def` are tags.
