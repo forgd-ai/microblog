@@ -29,7 +29,7 @@ Posts can't be grouped by topic. A `#word` in a post is plain text: it isn't sto
 - The body is limited to 140 characters (`app/models.py:290`), so a tag can be at most 139 characters long. There is no shorter limit.
 
 ## Open questions
-Decided by the tech lead on 2026-11-07 (details in `spec.md`):
+Decided by the tech lead (details in `spec.md`):
 - An unknown tag returns 404. A tag repeated in one post is stored once. Posts come back newest first.
 - Tags are ASCII only, up to 139 characters.
 - `#` tags stay in the text used for language detection and the search index.
