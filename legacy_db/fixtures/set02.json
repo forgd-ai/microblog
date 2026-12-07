@@ -1,0 +1,179 @@
+{
+  "set": "02",
+  "description": "Rejects: unknown user, bad email, email already in use, and the same user more than once in one export.",
+  "as_of": "2026-11-17T02:15:00",
+  "given": {
+    "user": [
+      {
+        "id": 1,
+        "username": "susan",
+        "email": "susan@example.com",
+        "about_me": "Hello, I'm Susan."
+      },
+      {
+        "id": 2,
+        "username": "john",
+        "email": "john@example.com",
+        "about_me": null
+      },
+      {
+        "id": 3,
+        "username": "mary",
+        "email": "mary@example.com",
+        "about_me": "Runner."
+      },
+      {
+        "id": 4,
+        "username": "david",
+        "email": "david@example.com",
+        "about_me": null
+      }
+    ],
+    "outbound_notification": [],
+    "staging": [
+      {
+        "stage_id": 1,
+        "username": "zoe",
+        "email": "zoe@example.com",
+        "about_me": null
+      },
+      {
+        "stage_id": 2,
+        "username": "john",
+        "email": "john.smith@example.com",
+        "about_me": null
+      },
+      {
+        "stage_id": 3,
+        "username": "john",
+        "email": "john(at)example.com",
+        "about_me": null
+      },
+      {
+        "stage_id": 4,
+        "username": "mary",
+        "email": "SUSAN@example.com",
+        "about_me": null
+      },
+      {
+        "stage_id": 5,
+        "username": "susan",
+        "email": null,
+        "about_me": "First draft."
+      },
+      {
+        "stage_id": 6,
+        "username": "susan",
+        "email": null,
+        "about_me": "Second draft."
+      },
+      {
+        "stage_id": 7,
+        "username": null,
+        "email": "nobody@example.com",
+        "about_me": null
+      },
+      {
+        "stage_id": 8,
+        "username": "david",
+        "email": null,
+        "about_me": "Photographer."
+      },
+      {
+        "stage_id": 9,
+        "username": "david",
+        "email": " DAVID@example.com ",
+        "about_me": null
+      }
+    ]
+  },
+  "expected": {
+    "result": {
+      "rows_updated": 2,
+      "rows_rejected": 6,
+      "notifications_queued": 2
+    },
+    "user": [
+      {
+        "id": 1,
+        "username": "susan",
+        "email": "susan@example.com",
+        "about_me": "Second draft."
+      },
+      {
+        "id": 2,
+        "username": "john",
+        "email": "john.smith@example.com",
+        "about_me": null
+      },
+      {
+        "id": 3,
+        "username": "mary",
+        "email": "mary@example.com",
+        "about_me": "Runner."
+      },
+      {
+        "id": 4,
+        "username": "david",
+        "email": "david@example.com",
+        "about_me": null
+      }
+    ],
+    "rejects": [
+      {
+        "stage_id": 1,
+        "username": "zoe",
+        "reason": "UNKNOWN_USER"
+      },
+      {
+        "stage_id": 3,
+        "username": "john",
+        "reason": "BAD_EMAIL"
+      },
+      {
+        "stage_id": 4,
+        "username": "mary",
+        "reason": "EMAIL_TAKEN"
+      },
+      {
+        "stage_id": 5,
+        "username": "susan",
+        "reason": "DUP_IN_FEED"
+      },
+      {
+        "stage_id": 7,
+        "username": null,
+        "reason": "UNKNOWN_USER"
+      },
+      {
+        "stage_id": 8,
+        "username": "david",
+        "reason": "DUP_IN_FEED"
+      }
+    ],
+    "history": [
+      {
+        "user_id": 1,
+        "field": "about_me",
+        "old": "Hello, I'm Susan.",
+        "new": "Second draft."
+      },
+      {
+        "user_id": 2,
+        "field": "email",
+        "old": "john@example.com",
+        "new": "john.smith@example.com"
+      }
+    ],
+    "notifications": [
+      {
+        "user_id": 1,
+        "reason": "PROFILE_CHANGED"
+      },
+      {
+        "user_id": 2,
+        "reason": "PROFILE_CHANGED"
+      }
+    ]
+  }
+}

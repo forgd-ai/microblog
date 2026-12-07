@@ -1,0 +1,146 @@
+{
+  "set": "03",
+  "description": "Text handling: usernames with other case and spaces, an about_me longer than 140 characters, an empty about_me, an email that differs only in case, and an email with two @ signs.",
+  "as_of": "2026-11-18T02:15:00",
+  "given": {
+    "user": [
+      {
+        "id": 1,
+        "username": "susan",
+        "email": "Susan@Example.com",
+        "about_me": "Hello, I'm Susan."
+      },
+      {
+        "id": 2,
+        "username": "john",
+        "email": "john@example.com",
+        "about_me": null
+      },
+      {
+        "id": 3,
+        "username": "mary",
+        "email": "mary@example.com",
+        "about_me": "Runner."
+      },
+      {
+        "id": 4,
+        "username": "david",
+        "email": "david@example.com",
+        "about_me": null
+      },
+      {
+        "id": 5,
+        "username": "lena",
+        "email": "Lena@Example.com",
+        "about_me": "Designer."
+      }
+    ],
+    "outbound_notification": [],
+    "staging": [
+      {
+        "stage_id": 1,
+        "username": "SUSAN",
+        "email": "susan@example.com",
+        "about_me": null
+      },
+      {
+        "stage_id": 2,
+        "username": "  john ",
+        "email": null,
+        "about_me": ""
+      },
+      {
+        "stage_id": 3,
+        "username": "mary",
+        "email": null,
+        "about_me": "Backend developer. I write about Flask, SQL and testing, and I post a summary of every conference talk I go to. Ask me about migrations, query plans and fixtures."
+      },
+      {
+        "stage_id": 4,
+        "username": "david",
+        "email": "david@home@example.com",
+        "about_me": null
+      },
+      {
+        "stage_id": 5,
+        "username": "Lena",
+        "email": "lena@example.com",
+        "about_me": "Designer and illustrator."
+      }
+    ]
+  },
+  "expected": {
+    "result": {
+      "rows_updated": 3,
+      "rows_rejected": 0,
+      "notifications_queued": 3
+    },
+    "user": [
+      {
+        "id": 1,
+        "username": "susan",
+        "email": "Susan@Example.com",
+        "about_me": "Hello, I'm Susan."
+      },
+      {
+        "id": 2,
+        "username": "john",
+        "email": "john@example.com",
+        "about_me": null
+      },
+      {
+        "id": 3,
+        "username": "mary",
+        "email": "mary@example.com",
+        "about_me": "Backend developer. I write about Flask, SQL and testing, and I post a summary of every conference talk I go to. Ask me about migrations, que"
+      },
+      {
+        "id": 4,
+        "username": "david",
+        "email": "david@home@example.com",
+        "about_me": null
+      },
+      {
+        "id": 5,
+        "username": "lena",
+        "email": "lena@example.com",
+        "about_me": "Designer and illustrator."
+      }
+    ],
+    "rejects": [],
+    "history": [
+      {
+        "user_id": 3,
+        "field": "about_me",
+        "old": "Runner.",
+        "new": "Backend developer. I write about Flask, SQL and testing, and I post a summary of every conference talk I go to. Ask me about migrations, que"
+      },
+      {
+        "user_id": 4,
+        "field": "email",
+        "old": "david@example.com",
+        "new": "david@home@example.com"
+      },
+      {
+        "user_id": 5,
+        "field": "about_me",
+        "old": "Designer.",
+        "new": "Designer and illustrator."
+      }
+    ],
+    "notifications": [
+      {
+        "user_id": 3,
+        "reason": "PROFILE_CHANGED"
+      },
+      {
+        "user_id": 4,
+        "reason": "PROFILE_CHANGED"
+      },
+      {
+        "user_id": 5,
+        "reason": "PROFILE_CHANGED"
+      }
+    ]
+  }
+}
