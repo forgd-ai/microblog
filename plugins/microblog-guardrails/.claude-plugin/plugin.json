@@ -1,0 +1,9 @@
+{
+  "name": "microblog-guardrails",
+  "version": "1.0.0",
+  "description": "Guardrails for microblog work: a /spec-review skill that checks a branch against its feature spec, and a hook that runs the unittest suite before every git commit.",
+  "author": {
+    "name": "Microblog team"
+  },
+  "keywords": ["spec-review", "hooks", "unittest", "guardrails"]
+}
