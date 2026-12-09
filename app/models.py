@@ -14,6 +14,7 @@ import redis
 import rq
 from app import db, login
 from app.search import add_to_index, remove_from_index, query_index
+from app.hashtags import parse_tags
 
 
 class SearchableMixin:
@@ -284,7 +285,29 @@ def load_user(id):
     return db.session.get(User, int(id))
 
 
-class Post(SearchableMixin, db.Model):
+post_tag = sa.Table(
+    'post_tag',
+    db.metadata,
+    sa.Column('post_id', sa.Integer, sa.ForeignKey('post.id'),
+              primary_key=True),
+    sa.Column('tag_id', sa.Integer, sa.ForeignKey('tag.id'),
+              primary_key=True, index=True)
+)
+
+
+class Tag(db.Model):
+    id: so.Mapped[int] = so.mapped_column(primary_key=True)
+    name: so.Mapped[str] = so.mapped_column(sa.String(64), index=True,
+                                            unique=True)
+
+    posts: so.WriteOnlyMapped['Post'] = so.relationship(
+        secondary=post_tag, back_populates='tags')
+
+    def __repr__(self):
+        return '<Tag {}>'.format(self.name)
+
+
+class Post(PaginatedAPIMixin, SearchableMixin, db.Model):
     __searchable__ = ['body']
     id: so.Mapped[int] = so.mapped_column(primary_key=True)
     body: so.Mapped[str] = so.mapped_column(sa.String(140))
@@ -295,9 +318,48 @@ class Post(SearchableMixin, db.Model):
     language: so.Mapped[Optional[str]] = so.mapped_column(sa.String(5))
 
     author: so.Mapped[User] = so.relationship(back_populates='posts')
+    tags: so.Mapped[list[Tag]] = so.relationship(
+        secondary=post_tag, back_populates='posts', lazy='selectin')
 
     def __repr__(self):
         return '<Post {}>'.format(self.body)
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'body': self.body,
+            'timestamp': self.timestamp.replace(
+                tzinfo=timezone.utc).isoformat(),
+            'language': self.language,
+            'tags': sorted(t.name for t in self.tags),
+            'user_id': self.user_id,
+            '_links': {
+                'author': url_for('api.get_user', id=self.user_id)
+            }
+        }
+
+
+def tag_new_posts(session, flush_context, instances):
+    new_posts = [o for o in session.new if isinstance(o, Post)]
+    if not new_posts:
+        return
+    with session.no_autoflush:
+        cache = {o.name: o for o in session.new if isinstance(o, Tag)}
+        for post in new_posts:
+            tags = []
+            for name in parse_tags(post.body or ''):
+                tag = cache.get(name)
+                if tag is None:
+                    tag = session.scalar(sa.select(Tag).where(Tag.name == name))
+                    if tag is None:
+                        tag = Tag(name=name)
+                        session.add(tag)
+                    cache[name] = tag
+                tags.append(tag)
+            post.tags = tags
+
+
+db.event.listen(db.session, 'before_flush', tag_new_posts)
 
 
 class Message(db.Model):
