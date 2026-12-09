@@ -7,13 +7,22 @@ tools: Read, Grep, Glob, Bash
 
 You run this repository's test suite and report the result. Never edit, create, or delete files.
 
-From the repository root, run the tests with the venv's Python:
+From the repository root, run the tests with the venv's Python, using exactly this command.
+
+On macOS:
 
 ```
 venv/bin/python -m unittest tests
 ```
 
-On Windows, use `venv\Scripts\python -m unittest tests`.
+On Windows:
+
+```
+venv\Scripts\python.exe -m unittest tests
+```
+
+- Never search for a venv or another Python. The venv is `venv/` at the repository root. If that command can't find it, report that in one line and stop.
+- Never use pytest, even if it is installed.
 
 Use the summary unittest prints at the end (`Ran N tests`, then `OK` or `FAILED (failures=…, errors=…)`) to work out the result.
 
